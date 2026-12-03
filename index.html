@@ -1,134 +1,54 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#10130f">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="FITZONE">
-<link rel="manifest" href="manifest.json">
-<title>FITZONE — Home Training</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10130f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FITZONE"><link rel="manifest" href="manifest.json"><title>FITZONE</title>
 <style>
-:root{--bg:#0d100d;--panel:#171c17;--panel2:#202720;--line:#303a30;--text:#f3f6ef;--muted:#a2ad9e;--lime:#c5f36b;--lime2:#a9df4b;--red:#ff7b72}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:90px}
-button,input,select{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:20px 16px 30px}
-header{display:flex;align-items:center;justify-content:space-between;margin:4px 0 22px}.logo{font-size:22px;font-weight:900;letter-spacing:1.8px}.logo span{color:var(--lime)}.pill{border:1px solid #43513c;color:var(--lime);padding:6px 10px;border-radius:99px;font-size:11px;font-weight:800;letter-spacing:.7px}
-h1{font-size:32px;line-height:1.08;margin:8px 0 10px;letter-spacing:-1px}h2{font-size:20px;margin:0 0 14px}h3{font-size:16px;margin:0 0 5px}.muted{color:var(--muted)}.eyebrow{color:var(--lime);font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
-.hero{background:linear-gradient(135deg,#283623,#182119 65%,#111711);border:1px solid #394832;border-radius:24px;padding:22px;position:relative;overflow:hidden;margin-bottom:20px}.hero:after{content:"";position:absolute;width:190px;height:190px;border:30px solid #c5f36b12;border-radius:50%;right:-55px;top:-55px}.hero p{color:#c0cbb9;max-width:290px;margin:0 0 18px}.primary{background:var(--lime);color:#11170d;border:0;border-radius:13px;padding:13px 17px;font-weight:900}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-weight:700}.ghost{background:transparent;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0 22px}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px}.stat b{display:block;font-size:21px}.stat small{color:var(--muted);font-size:11px}
-.section{margin:22px 0}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin:10px 0}.workout{display:flex;align-items:center;gap:13px}.workout-icon{width:48px;height:48px;border-radius:14px;background:#293627;display:grid;place-items:center;font-size:22px}.workout .grow{flex:1}.workout p{margin:3px 0 0;color:var(--muted);font-size:12px}
-.tabs{position:fixed;bottom:0;left:0;right:0;background:#111611f2;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:9px 6px calc(9px + env(safe-area-inset-bottom))}.tabs button{width:25%;max-width:170px;background:none;border:0;color:#899487;font-size:10px;font-weight:700;padding:5px}.tabs button.active{color:var(--lime)}.tabs span{display:block;font-size:20px;margin-bottom:2px}
-.view{display:none}.view.active{display:block}.exercise{display:flex;gap:12px;align-items:center}.exercise .grow{flex:1}.tag{font-size:10px;color:var(--lime);background:#293723;padding:4px 8px;border-radius:99px}
-input,select{width:100%;background:#101510;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);outline:none}label{display:block;color:var(--muted);font-size:12px;margin:12px 0 6px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.exercise-detail{background:var(--panel);padding:17px;border:1px solid var(--line);border-radius:18px;margin:12px 0}.exercise-detail p{color:var(--muted);margin:6px 0 0;font-size:13px}.timer{font-size:58px;font-weight:900;letter-spacing:-2px;text-align:center;margin:20px 0;color:var(--lime)}.center{text-align:center}.bar{height:7px;background:#303a30;border-radius:99px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;background:var(--lime);width:0}.small{font-size:12px}.danger{color:var(--red)}.empty{text-align:center;padding:26px;color:var(--muted)}.footer-note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:20px}
-@media(min-width:600px){.app{padding-top:28px}.hero{padding:30px}h1{font-size:40px}}
-</style>
-</head>
-<body>
-<div class="app">
-<header><div class="logo">FIT<span>ZONE</span></div><div class="pill">INTERMEDIATE • HOME</div></header>
-
-<section id="home" class="view active">
- <div class="hero"><div class="eyebrow">YOUR HOME TRAINING HQ</div><h1>Build strength.<br>Grow stronger.</h1><p>Train consistently, track every rep, and make progress from home.</p><button class="primary" onclick="show('plans')">Explore workouts →</button></div>
- <div class="stats">
-  <div class="stat"><b id="statWorkouts">0</b><small>WORKOUTS</small></div>
-  <div class="stat"><b id="statWeight">—</b><small>BODY WEIGHT</small></div>
-  <div class="stat"><b id="statStreak">0</b><small>THIS WEEK</small></div>
- </div>
- <div class="section"><div class="row"><h2>Today's focus</h2><span class="tag" id="todayLabel">FULL BODY</span></div>
-  <div class="card workout"><div class="workout-icon">💪</div><div class="grow"><h3>Full-body strength</h3><p>Resistance tubes + bodyweight • 35–45 min</p></div><button class="secondary" onclick="startWorkout('Full Body')">Start</button></div>
- </div>
- <div class="section"><div class="row"><h2>Quick actions</h2></div><div class="grid2">
-  <button class="secondary" onclick="show('timer')">⏱ Rest timer</button><button class="secondary" onclick="show('progress')">📈 Log progress</button>
- </div></div>
- <div class="footer-note">Train with controlled form. Stop if you feel sharp pain. Check tube anchors and handles before every session.</div>
-</section>
-
-<section id="plans" class="view">
- <div class="eyebrow">TRAINING PROGRAM</div><h1>Workout plans</h1><p class="muted">A balanced 4-day routine with bodyweight and resistance-tube options.</p>
- <div id="planList"></div>
- <div class="footer-note">Suggested schedule: Mon Upper A • Tue Lower A • Thu Upper B • Sat Lower B. Rest or do gentle mobility on other days.</div>
-</section>
-
-<section id="session" class="view">
- <div class="row"><div><div class="eyebrow">ACTIVE SESSION</div><h1 id="sessionTitle">Full Body</h1></div><button class="ghost" onclick="show('plans')">Exit</button></div>
- <div class="card"><div class="row"><span class="muted small">SESSION PROGRESS</span><b id="sessionCount">0 / 0</b></div><div class="bar"><i id="sessionBar"></i></div></div>
- <div id="sessionExercises"></div>
- <button class="primary" style="width:100%;margin-top:10px" onclick="finishWorkout()">Finish workout ✓</button>
-</section>
-
-<section id="library" class="view">
- <div class="eyebrow">MOVE BETTER</div><h1>Exercise library</h1><p class="muted">Choose a movement and use the coaching cues.</p>
- <input id="searchExercise" placeholder="Search chest, squat, row..." oninput="renderLibrary()">
- <div id="libraryList"></div>
-</section>
-
-<section id="timer" class="view">
- <div class="eyebrow">RECOVERY</div><h1>Rest timer</h1>
- <div class="card center"><div class="muted">TIME REMAINING</div><div class="timer" id="timerDisplay">01:00</div><div class="grid2"><button class="secondary" onclick="setTimer(30)">30 sec</button><button class="secondary" onclick="setTimer(60)">60 sec</button><button class="secondary" onclick="setTimer(90)">90 sec</button><button class="secondary" onclick="setTimer(120)">120 sec</button></div><div style="display:flex;gap:9px;margin-top:15px"><button class="primary" style="flex:1" id="timerToggle" onclick="toggleTimer()">Start</button><button class="secondary" onclick="resetTimer()">Reset</button></div></div>
- <p class="muted small">For demanding compound sets, rest around 90–120 seconds or longer if needed. For smaller movements, 45–90 seconds may be enough.</p>
-</section>
-
-<section id="progress" class="view">
- <div class="eyebrow">YOUR DATA</div><h1>Progress tracker</h1>
- <div class="card"><h2>Body weight</h2><p class="muted small">Log under similar conditions, ideally at the same time of day.</p><label>Weight (kg)</label><input type="number" id="weightInput" placeholder="e.g. 50.5" step="0.1" min="1"><label>Date</label><input type="date" id="weightDate"><button class="primary" style="width:100%;margin-top:12px" onclick="saveWeight()">Save weight</button><div id="weightHistory"></div></div>
- <div class="card"><h2>Workout history</h2><div id="history"></div></div>
- <div class="card"><h2>Backup your data</h2><p class="muted small">Your records are saved in this browser on this device. Export a backup regularly.</p><button class="secondary" onclick="exportData()">Export backup</button> <button class="secondary" onclick="document.getElementById('importFile').click()">Import backup</button><input id="importFile" type="file" accept="application/json" hidden onchange="importData(event)"></div>
-</section>
-</div>
-<nav class="tabs">
- <button class="active" data-view="home" onclick="show('home')"><span>⌂</span>HOME</button>
- <button data-view="plans" onclick="show('plans')"><span>▦</span>PLANS</button>
- <button data-view="library" onclick="show('library')"><span>◈</span>EXERCISES</button>
- <button data-view="progress" onclick="show('progress')"><span>↗</span>PROGRESS</button>
-</nav>
+:root{--bg:#0d100d;--panel:#171c17;--panel2:#222a21;--line:#303a30;--txt:#f3f6ef;--muted:#a2ad9e;--lime:#c5f36b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:84px}.app{max-width:760px;margin:auto;padding:18px 15px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.logo{font-size:23px;font-weight:950;letter-spacing:1.5px}.logo span,.eyebrow{color:var(--lime)}.pill,.tag{border:1px solid #46533f;color:var(--lime);border-radius:99px;padding:5px 9px;font-size:10px;font-weight:800}.hero{margin:20px 0;background:linear-gradient(135deg,#2b3b25,#151e16);border:1px solid #40503a;border-radius:22px;padding:22px}.eyebrow{font-size:11px;font-weight:900;letter-spacing:1.4px;text-transform:uppercase}h1{font-size:34px;line-height:1.08;margin:8px 0}h2{font-size:20px;margin:0 0 12px}h3{font-size:16px;margin:0 0 4px}.muted,p{color:var(--muted)}.hero p{max-width:320px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0}.primary,.secondary{border:0;border-radius:12px;padding:12px 15px;font-weight:850}.primary{background:var(--lime);color:#11170d}.secondary{background:var(--panel2);color:var(--txt);border:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:14px}.stat b{display:block;font-size:21px}.stat small{font-size:10px;color:var(--muted)}.view{display:none}.view.active{display:block}.tabs{position:fixed;bottom:0;left:0;right:0;background:#111611f2;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 3px calc(8px + env(safe-area-inset-bottom));z-index:5}.tabs button{width:25%;max-width:170px;background:none;border:0;color:#899487;font-size:10px;font-weight:800}.tabs button.active{color:var(--lime)}.tabs span{display:block;font-size:19px}.plan,.exercise{display:flex;align-items:center;gap:12px}.grow{flex:1}.icon{width:44px;height:44px;border-radius:13px;background:#293627;display:grid;place-items:center;font-size:21px}.exercise p,.plan p{font-size:12px;margin:3px 0}.demo{display:inline-block;color:var(--lime);font-weight:800;font-size:12px;text-decoration:none;margin-top:9px}.view input{width:100%;background:#101510;color:white;border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0}.detail{font-size:13px;color:var(--muted);margin-top:9px}.timer{font-size:55px;text-align:center;color:var(--lime);font-weight:900;margin:20px}.bar{height:6px;background:#303a30;border-radius:9px;margin:8px 0}.bar i{display:block;height:100%;background:var(--lime);width:0}.small{font-size:12px}.history{padding:9px 0;border-bottom:1px solid var(--line)}a{color:var(--lime)}
+</style></head><body><div class="app"><header><div class="logo">FIT<span>ZONE</span></div><span class="pill">INTERMEDIATE • HOME</span></header>
+<section id="home" class="view active"><div class="hero"><div class="eyebrow">YOUR HOME TRAINING HQ</div><h1>Build strength.<br>Grow stronger.</h1><p>Resistance tubes, bodyweight training and progress tracking — all in one place.</p><button class="primary" onclick="show('plans')">Explore workouts →</button></div><div class="grid"><div class="stat"><b id="workoutCount">0</b><small>WORKOUTS</small></div><div class="stat"><b id="weightNow">—</b><small>BODY WEIGHT</small></div><div class="stat"><b id="weekCount">0</b><small>THIS WEEK</small></div></div><div class="card"><div class="eyebrow">TODAY'S FOCUS</div><h3>Full Body Strength</h3><p class="small">35–45 min • Resistance tube + bodyweight</p><button class="secondary" onclick="startPlan('Full Body')">Start workout</button></div><div class="card"><h3>New: exercise demonstrations</h3><p class="small">Tap “Watch demo” beside any movement to find a video demonstration.</p></div></section>
+<section id="plans" class="view"><div class="eyebrow">TRAINING PROGRAM</div><h1>Workout plans</h1><p>Intermediate • 4 training days per week</p><div id="plansList"></div><p class="small">Suggested schedule: Mon Upper A, Tue Lower A, Thu Upper B, Sat Lower B. Rest between sessions.</p></section>
+<section id="session" class="view"><div class="row"><div><div class="eyebrow">ACTIVE SESSION</div><h1 id="sessionName">Full Body</h1></div><button class="secondary" onclick="show('plans')">Exit</button></div><div class="card"><div class="row"><span class="small muted">Progress</span><b id="progressCount">0/0</b></div><div class="bar"><i id="progressBar"></i></div></div><div id="sessionItems"></div><button class="primary" style="width:100%" onclick="finishWorkout()">Finish workout ✓</button></section>
+<section id="library" class="view"><div class="eyebrow">MOVE BETTER</div><h1>Exercise library</h1><input id="search" placeholder="Search exercise or muscle..." oninput="renderLibrary()"><div id="exerciseList"></div></section>
+<section id="timer" class="view"><div class="eyebrow">RECOVERY</div><h1>Rest timer</h1><div class="card"><div class="timer" id="timerText">01:00</div><div class="grid"><button class="secondary" onclick="chooseTimer(30)">30 sec</button><button class="secondary" onclick="chooseTimer(60)">60 sec</button><button class="secondary" onclick="chooseTimer(90)">90 sec</button></div><div class="row" style="margin-top:12px"><button class="primary" onclick="toggleTimer()" id="timerButton">Start</button><button class="secondary" onclick="resetTimer()">Reset</button></div></div></section>
+<section id="progress" class="view"><div class="eyebrow">YOUR DATA</div><h1>Progress</h1><div class="card"><h2>Body weight</h2><input id="weightInput" type="number" step=".1" placeholder="Weight in kg"><input id="weightDate" type="date"><button class="primary" onclick="saveWeight()">Save weight</button><div id="weights"></div></div><div class="card"><h2>Workout history</h2><div id="history"></div></div><div class="card"><h3>Backup</h3><p class="small">Your data stays in this browser. Export a backup regularly.</p><button class="secondary" onclick="exportData()">Export backup</button><button class="secondary" onclick="document.getElementById('import').click()">Import</button><input id="import" type="file" accept="application/json" style="display:none" onchange="importData(event)"></div></section></div>
+<nav class="tabs"><button class="active" data-tab="home" onclick="show('home')"><span>⌂</span>HOME</button><button data-tab="plans" onclick="show('plans')"><span>▦</span>PLANS</button><button data-tab="library" onclick="show('library')"><span>◈</span>EXERCISES</button><button data-tab="progress" onclick="show('progress')"><span>↗</span>PROGRESS</button></nav>
 <script>
-const exercises = [
- {name:"Band Chest Press",muscle:"Chest",gear:"Resistance tube",sets:3,reps:"10–15",cue:"Anchor the tube behind you at chest height. Press forward without shrugging; return slowly."},
- {name:"Push-up",muscle:"Chest",gear:"Bodyweight",sets:3,reps:"8–15",cue:"Keep your body in a straight line. Lower with control; use an incline if needed."},
- {name:"Standing Band Row",muscle:"Back",gear:"Resistance tube",sets:3,reps:"10–15",cue:"Anchor securely in front. Pull elbows toward your ribs and squeeze shoulder blades gently."},
- {name:"Bent-over Band Row",muscle:"Back",gear:"Resistance tube",sets:3,reps:"10–15",cue:"Stand on the tube, hinge at hips with a neutral back, and row toward your waist."},
- {name:"Band Overhead Press",muscle:"Shoulders",gear:"Resistance tube",sets:3,reps:"8–12",cue:"Stand on the tube. Brace your core and press overhead without arching your lower back."},
- {name:"Lateral Raise",muscle:"Shoulders",gear:"Resistance tube",sets:3,reps:"12–15",cue:"Stand on the tube and raise arms out to the sides. Use light tension and avoid swinging."},
- {name:"Band Biceps Curl",muscle:"Biceps",gear:"Resistance tube",sets:3,reps:"10–15",cue:"Pin elbows by your sides. Curl smoothly and lower for 2–3 seconds."},
- {name:"Band Triceps Extension",muscle:"Triceps",gear:"Resistance tube",sets:3,reps:"10–15",cue:"Keep upper arms steady. Extend elbows without flaring your ribs."},
- {name:"Bodyweight Squat",muscle:"Legs",gear:"Bodyweight",sets:3,reps:"12–20",cue:"Sit hips back and down, keep heels grounded, and track knees in line with toes."},
- {name:"Band Squat",muscle:"Legs",gear:"Resistance tube",sets:3,reps:"10–15",cue:"Stand on the tube and hold handles at shoulders. Squat with a controlled tempo."},
- {name:"Reverse Lunge",muscle:"Legs",gear:"Bodyweight",sets:3,reps:"8–12 each",cue:"Step back, lower under control, and push through the front foot to stand."},
- {name:"Glute Bridge",muscle:"Glutes",gear:"Bodyweight",sets:3,reps:"12–20",cue:"Keep ribs down and squeeze glutes to lift hips. Avoid overextending your lower back."},
- {name:"Calf Raise",muscle:"Calves",gear:"Bodyweight",sets:3,reps:"15–25",cue:"Rise onto the balls of your feet, pause, and lower slowly through a comfortable range."},
- {name:"Plank",muscle:"Core",gear:"Bodyweight",sets:3,reps:"20–45 sec",cue:"Brace your abs and glutes. Keep hips level and breathe steadily."},
- {name:"Dead Bug",muscle:"Core",gear:"Bodyweight",sets:3,reps:"8–12 each",cue:"Keep lower back gently against the floor as opposite arm and leg extend."}
+const E=[
+["Band Chest Press","Chest","Tube","3 × 10–15","Anchor tube behind you at chest height. Press forward; return slowly.","resistance band chest press proper form"],
+["Push-up","Chest","Bodyweight","3 × 8–15","Keep a straight line from head to heels. Lower under control.","push up proper form tutorial"],
+["Standing Band Row","Back","Tube","3 × 10–15","Anchor securely in front. Pull elbows toward ribs and squeeze shoulder blades.","resistance band standing row proper form"],
+["Bent-over Band Row","Back","Tube","3 × 10–15","Stand on tube, hinge at hips with a neutral back, row toward waist.","resistance band bent over row tutorial"],
+["Band Overhead Press","Shoulders","Tube","3 × 8–12","Stand on tube, brace core and press overhead without arching your back.","resistance band overhead shoulder press"],
+["Lateral Raise","Shoulders","Tube","3 × 12–15","Use light tension. Raise arms to the sides without swinging.","resistance band lateral raise tutorial"],
+["Band Biceps Curl","Biceps","Tube","3 × 10–15","Keep elbows close to sides. Curl smoothly and lower slowly.","resistance band bicep curl tutorial"],
+["Band Triceps Extension","Triceps","Tube","3 × 10–15","Keep upper arms steady and extend elbows under control.","resistance band triceps extension tutorial"],
+["Band Squat","Legs","Tube","3 × 10–15","Stand on tube and hold handles near shoulders. Squat with control.","resistance band squat tutorial"],
+["Bodyweight Squat","Legs","Bodyweight","3 × 12–20","Keep heels grounded and knees tracking in line with toes.","bodyweight squat proper form tutorial"],
+["Reverse Lunge","Legs","Bodyweight","3 × 8–12 each","Step back, lower under control, push through front foot to stand.","reverse lunge proper form tutorial"],
+["Glute Bridge","Glutes","Bodyweight","3 × 12–20","Keep ribs down and squeeze glutes to lift hips; avoid overextending.","glute bridge proper form tutorial"],
+["Calf Raise","Calves","Bodyweight","3 × 15–25","Rise onto balls of feet, pause, and lower slowly.","standing calf raise proper form"],
+["Plank","Core","Bodyweight","3 × 20–45 sec","Brace abs and glutes. Keep hips level and breathe steadily.","forearm plank proper form tutorial"],
+["Dead Bug","Core","Bodyweight","3 × 8–12 each","Keep lower back gently against floor as opposite arm and leg extend.","dead bug core exercise tutorial"]
 ];
-const plans = [
- {name:"Upper Body A",day:"MONDAY",time:"35–45 min",items:["Band Chest Press","Standing Band Row","Band Overhead Press","Band Biceps Curl","Band Triceps Extension"]},
- {name:"Lower Body A",day:"TUESDAY",time:"30–40 min",items:["Band Squat","Reverse Lunge","Glute Bridge","Calf Raise","Plank"]},
- {name:"Upper Body B",day:"THURSDAY",time:"35–45 min",items:["Push-up","Bent-over Band Row","Lateral Raise","Band Biceps Curl","Band Triceps Extension"]},
- {name:"Lower Body B + Core",day:"SATURDAY",time:"30–40 min",items:["Bodyweight Squat","Reverse Lunge","Glute Bridge","Calf Raise","Dead Bug","Plank"]},
- {name:"Full Body",day:"ANY DAY",time:"35–45 min",items:["Band Chest Press","Standing Band Row","Band Squat","Band Overhead Press","Band Biceps Curl","Plank"]}
-];
-let data = JSON.parse(localStorage.getItem("fitzoneData")||'{"weights":[],"history":[]}');
-let activePlan=null, completed=0, timerSeconds=60, timerInterval=null, timerRunning=false;
-function save(){localStorage.setItem("fitzoneData",JSON.stringify(data));updateDashboard()}
-function show(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));if(id==="progress")renderProgress();if(id==="library")renderLibrary();window.scrollTo(0,0)}
-function renderPlans(){document.getElementById("planList").innerHTML=plans.map((p,i)=>`<div class="card workout"><div class="workout-icon">🏋️</div><div class="grow"><div class="eyebrow">${p.day}</div><h3>${p.name}</h3><p>${p.items.length} exercises • ${p.time}</p></div><button class="secondary" onclick="startWorkout('${p.name}')">Start</button></div>`).join("")}
-function startWorkout(name){activePlan=plans.find(p=>p.name===name)||plans[4];completed=0;document.getElementById("sessionTitle").textContent=activePlan.name;renderSession();show("session")}
-function renderSession(){let box=document.getElementById("sessionExercises");box.innerHTML=activePlan.items.map((n,i)=>{let e=exercises.find(x=>x.name===n);return `<div class="exercise-detail"><div class="row"><div><div class="eyebrow">${e.muscle}</div><h3>${e.name}</h3></div><span class="tag">${e.gear}</span></div><p>${e.cue}</p><div class="row" style="margin-top:12px"><span class="muted small">${e.sets} sets • ${e.reps} reps</span><button class="secondary" onclick="markDone(this)">Mark done ✓</button></div></div>`}).join("");updateSession()}
-function markDone(btn){if(!btn.disabled){btn.disabled=true;btn.textContent="Completed";btn.style.color="var(--lime)";completed++;updateSession()}}
-function updateSession(){document.getElementById("sessionCount").textContent=completed+" / "+activePlan.items.length;document.getElementById("sessionBar").style.width=(completed/activePlan.items.length*100)+"%"}
-function finishWorkout(){if(!activePlan)return;data.history.unshift({name:activePlan.name,date:new Date().toISOString().slice(0,10),done:completed,total:activePlan.items.length});save();activePlan=null;show("progress")}
-function renderLibrary(){let q=(document.getElementById("searchExercise")?.value||"").toLowerCase();let list=exercises.filter(e=>(e.name+" "+e.muscle+" "+e.gear).toLowerCase().includes(q));document.getElementById("libraryList").innerHTML=list.map(e=>`<div class="card"><div class="exercise"><div class="workout-icon">✦</div><div class="grow"><h3>${e.name}</h3><p class="muted small">${e.muscle} • ${e.gear} • ${e.sets} × ${e.reps}</p></div></div><p class="muted small">${e.cue}</p></div>`).join("")||'<div class="empty">No exercises found.</div>'}
-function setTimer(s){timerSeconds=s;renderTimer();if(timerRunning)stopTimer()}
-function renderTimer(){let m=Math.floor(timerSeconds/60),s=timerSeconds%60;document.getElementById("timerDisplay").textContent=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0")}
-function toggleTimer(){if(timerRunning){stopTimer();return}timerRunning=true;document.getElementById("timerToggle").textContent="Pause";timerInterval=setInterval(()=>{timerSeconds--;renderTimer();if(timerSeconds<=0){stopTimer();document.getElementById("timerToggle").textContent="Done!";if(navigator.vibrate)navigator.vibrate([200,100,200])}},1000)}
-function stopTimer(){clearInterval(timerInterval);timerRunning=false;document.getElementById("timerToggle").textContent="Resume"}
-function resetTimer(){stopTimer();timerSeconds=60;renderTimer();document.getElementById("timerToggle").textContent="Start"}
-function saveWeight(){let w=parseFloat(document.getElementById("weightInput").value),d=document.getElementById("weightDate").value;if(!w||w<1||!d){alert("Enter a valid weight and date.");return}data.weights.unshift({weight:w,date:d});data.weights.sort((a,b)=>b.date.localeCompare(a.date));save();document.getElementById("weightInput").value="";renderProgress()}
-function renderProgress(){document.getElementById("weightDate").value ||= new Date().toISOString().slice(0,10);document.getElementById("weightHistory").innerHTML=data.weights.length?data.weights.slice(0,8).map(x=>`<div class="row" style="padding:9px 0;border-bottom:1px solid var(--line)"><span class="muted small">${x.date}</span><b>${x.weight.toFixed(1)} kg</b></div>`).join(""):'<p class="muted small">No weight entries yet.</p>';document.getElementById("history").innerHTML=data.history.length?data.history.slice(0,8).map(x=>`<div class="row" style="padding:9px 0;border-bottom:1px solid var(--line)"><div><b>${x.name}</b><div class="muted small">${x.date} • ${x.done}/${x.total} exercises</div></div><span class="tag">${Math.round(x.done/x.total*100)}%</span></div>`).join(""):'<p class="muted small">Complete your first workout to see it here.</p>'}
-function updateDashboard(){document.getElementById("statWorkouts").textContent=data.history.length;document.getElementById("statWeight").textContent=data.weights.length?data.weights[0].weight.toFixed(1):"—";let week=new Date();week.setDate(week.getDate()-6);document.getElementById("statStreak").textContent=data.history.filter(x=>new Date(x.date+"T00:00:00")>=week).length}
-function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="fitzone-backup.json";a.click();URL.revokeObjectURL(a.href)}
-function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.weights)||!Array.isArray(x.history))throw Error();data=x;save();renderProgress();alert("Backup imported.")}catch{alert("This backup file is not valid.")}};r.readAsText(f)}
-renderPlans();renderLibrary();updateDashboard();renderTimer();renderProgress();
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
-</script>
-</body></html>
+const P=[["Upper Body A","MONDAY",["Band Chest Press","Standing Band Row","Band Overhead Press","Band Biceps Curl","Band Triceps Extension"]],["Lower Body A","TUESDAY",["Band Squat","Reverse Lunge","Glute Bridge","Calf Raise","Plank"]],["Upper Body B","THURSDAY",["Push-up","Bent-over Band Row","Lateral Raise","Band Biceps Curl","Band Triceps Extension"]],["Lower Body B + Core","SATURDAY",["Bodyweight Squat","Reverse Lunge","Glute Bridge","Calf Raise","Dead Bug","Plank"]],["Full Body","ANY DAY",["Band Chest Press","Standing Band Row","Band Squat","Band Overhead Press","Band Biceps Curl","Plank"]]];
+let D=JSON.parse(localStorage.getItem("fitzoneData")||'{"weights":[],"history":[]}'),plan=null,done=0,t=60,interval=null,running=false;
+function persist(){localStorage.setItem("fitzoneData",JSON.stringify(D));dashboard()}
+function show(id){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));if(id==="progress")renderProgress();if(id==="library")renderLibrary();window.scrollTo(0,0)}
+function yt(q){return "https://www.youtube.com/results?search_query="+encodeURIComponent(q)}
+function card(e){return `<div class="card"><div class="row"><div><div class="eyebrow">${e[1]} • ${e[2]}</div><h3>${e[0]}</h3></div><span class="tag">${e[3]}</span></div><div class="detail">${e[4]}</div><a class="demo" href="${yt(e[5])}" target="_blank" rel="noopener">▶ Watch demo on YouTube</a></div>`}
+function renderLibrary(){let q=(document.getElementById("search")?.value||"").toLowerCase();document.getElementById("exerciseList").innerHTML=E.filter(e=>e.join(" ").toLowerCase().includes(q)).map(card).join("")||"<p>No exercises found.</p>"}
+function renderPlans(){document.getElementById("plansList").innerHTML=P.map(p=>`<div class="card plan"><div class="icon">💪</div><div class="grow"><div class="eyebrow">${p[1]}</div><h3>${p[0]}</h3><p>${p[2].length} exercises • 30–45 min</p></div><button class="secondary" onclick="startPlan('${p[0]}')">Start</button></div>`).join("")}
+function startPlan(n){plan=P.find(p=>p[0]===n)||P[4];done=0;document.getElementById("sessionName").textContent=plan[0];document.getElementById("sessionItems").innerHTML=plan[2].map(n=>{let e=E.find(x=>x[0]===n);return card(e)+`<button class="secondary" onclick="mark(this)">Mark completed ✓</button>`}).join("");updateSession();show("session")}
+function mark(b){if(!b.disabled){b.disabled=true;b.textContent="Completed";b.style.color="var(--lime)";done++;updateSession()}}
+function updateSession(){document.getElementById("progressCount").textContent=done+"/"+plan[2].length;document.getElementById("progressBar").style.width=done/plan[2].length*100+"%"}
+function finishWorkout(){if(!plan)return;D.history.unshift({name:plan[0],date:new Date().toISOString().slice(0,10),done,total:plan[2].length});persist();plan=null;show("progress")}
+function chooseTimer(s){stopTimer();t=s;timerDraw()}
+function timerDraw(){document.getElementById("timerText").textContent=String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0")}
+function stopTimer(){clearInterval(interval);running=false;document.getElementById("timerButton").textContent="Resume"}
+function toggleTimer(){if(running){stopTimer();return}running=true;document.getElementById("timerButton").textContent="Pause";interval=setInterval(()=>{t--;timerDraw();if(t<=0){stopTimer();document.getElementById("timerButton").textContent="Done";if(navigator.vibrate)navigator.vibrate([200,100,200])}},1000)}
+function resetTimer(){stopTimer();t=60;timerDraw();document.getElementById("timerButton").textContent="Start"}
+function saveWeight(){let w=Number(document.getElementById("weightInput").value),d=document.getElementById("weightDate").value;if(!w||!d){alert("Enter weight and date.");return}D.weights.unshift({weight:w,date:d});D.weights.sort((a,b)=>b.date.localeCompare(a.date));persist();renderProgress();document.getElementById("weightInput").value=""}
+function renderProgress(){document.getElementById("weightDate").value ||= new Date().toISOString().slice(0,10);document.getElementById("weights").innerHTML=D.weights.slice(0,8).map(x=>`<div class="row history"><span class="muted">${x.date}</span><b>${x.weight.toFixed(1)} kg</b></div>`).join("")||"<p class='small muted'>No weight records yet.</p>";document.getElementById("history").innerHTML=D.history.slice(0,8).map(x=>`<div class="history"><b>${x.name}</b><div class="small muted">${x.date} • ${x.done}/${x.total} exercises</div></div>`).join("")||"<p class='small muted'>Complete a workout to see it here.</p>"}
+function dashboard(){document.getElementById("workoutCount").textContent=D.history.length;document.getElementById("weightNow").textContent=D.weights.length?D.weights[0].weight.toFixed(1):"—";let week=new Date();week.setDate(week.getDate()-6);document.getElementById("weekCount").textContent=D.history.filter(x=>new Date(x.date+"T00:00:00")>=week).length}
+function exportData(){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:"application/json"}));a.href=u;a.download="fitzone-backup.json";a.click();URL.revokeObjectURL(u)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.weights)||!Array.isArray(x.history))throw 0;D=x;persist();renderProgress();alert("Backup imported")}catch{alert("Invalid backup file")}};r.readAsText(f)}
+renderPlans();renderLibrary();dashboard();renderProgress();timerDraw();if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>
