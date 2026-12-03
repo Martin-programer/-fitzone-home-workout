@@ -1,0 +1,9 @@
+{
+  "name": "FITZONE \u2014 Home Training",
+  "short_name": "FITZONE",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d100d",
+  "theme_color": "#10130f",
+  "description": "Home workouts, resistance tube training and fitness progress tracking."
+}
